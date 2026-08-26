@@ -16,5 +16,18 @@ params:path {
 }
 
 docs {
-  Get transfer config.
+
+  Get the full configuration for one transfer.
+
+  Please note: this endpoint also resolves BigQuery (marketplace) transfer ids,
+  even though `List transfers` does not return them. For a marketplace transfer
+  you get `accounts`, `schema_id`, `data_source.settings` and `license`, while
+  `destination_id` is `null` and `schedule` is empty, because the destination
+  dataset and the schedule are held in BigQuery Data Transfer Service.
+
+  Please note: `license.product_title` does NOT reliably tell the two apart. It
+  names the licence the transfer bills to, not the product — a BigQuery
+  (marketplace) transfer can report "Supermetrics Marketing Intelligence
+  Platform". Use `destination_id: null` together with an empty `schedule`, plus
+  the transfer's absence from `List transfers`, instead.
 }

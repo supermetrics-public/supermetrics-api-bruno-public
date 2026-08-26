@@ -15,5 +15,18 @@ params:path {
 }
 
 docs {
+
   List transfers.
+
+  Please note: the response covers Supermetrics Hub transfers only. BigQuery
+  (marketplace) transfers are BigQuery Data Transfer Service objects held in
+  your own Google Cloud project, so they are not returned here, and no query
+  parameter adds them. You can see them in the Hub UI behind the "Show BigQuery
+  Marketplace transfers" toggle.
+
+  Please note: each row carries `external_transfer_id`. For a BigQuery
+  (marketplace) transfer this is the full BigQuery Data Transfer Service
+  resource name, `projects/{project}/locations/{location}/transferConfigs/{id}`.
+  Use it to find the matching configuration in the Google Cloud BigQuery
+  Transfers console.
 }

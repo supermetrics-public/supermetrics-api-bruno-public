@@ -11,5 +11,15 @@ get {
 }
 
 docs {
+
   List table groups.
+
+  Please note: each entry returns `group_id` (`tg_…`), `name`, and the integer
+  `schema_id`. `schema_id` is the value `Create Transfer` and
+  `Create transfers batch` require. Passing the `tg_…` id instead returns
+  `PARAM_TYPE_INVALID_INTEGER`.
+
+  The same integers also appear in the `schemas` array of
+  `GET .../transfers/available-options`, alongside the built-in schemas — for
+  Google Ads, `2` is STANDARD and `63` is ENHANCED.
 }

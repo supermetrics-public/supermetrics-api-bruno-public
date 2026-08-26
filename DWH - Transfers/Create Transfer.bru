@@ -60,5 +60,20 @@ body:json {
 }
 
 docs {
-  Create Transfer.
+
+  Create Transfer. To create several at once, use `Create transfers batch`.
+
+  Please note: where to find each required id.
+  - `schema_id` — `GET /enterprise/v2/table/groups`, or the `schemas` array of
+    `GET .../transfers/available-options`.
+  - `login_id` and `account_id` — the `logins` and `accounts` arrays of
+    `GET .../transfers/available-options?source_id=…&destination_id=…`.
+  - `destination_id` — `GET .../destinations`.
+
+  Please note: a daily schedule takes only `run_interval`, `run_hour` and
+  `refresh_window`. Sending `run_weekday` or `run_day` alongside a daily
+  interval returns `invalid value` for those fields.
+
+  Validate first with `Validate transfer configuration`. It persists nothing and
+  returns `{ is_valid, errors[] }` with a per-field `error_code`.
 }

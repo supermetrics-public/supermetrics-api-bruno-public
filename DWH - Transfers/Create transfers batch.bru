@@ -1,0 +1,86 @@
+meta {
+  name: Create transfers batch
+  type: http
+  seq: 12
+}
+
+post {
+  url: https://dts-api.supermetrics.com/v1/teams/:team_id/transfers/batch
+  body: json
+  auth: inherit
+}
+
+params:path {
+  team_id: 100000002
+}
+
+body:json {
+  {
+    "transfers": [
+      {
+        "data_source_id": "AW",
+        "schema_id": 2,
+        "destination_id": 3513,
+        "display_name": "Batch transfer 1",
+        "schedule": [
+          {
+            "run_interval": "daily",
+            "run_hour": 4,
+            "refresh_window": 2
+          }
+        ],
+        "accounts": [
+          {
+            "account_id": "string",
+            "login_id": 1,
+            "data_source_username": "user@example.com"
+          }
+        ],
+        "segments": [],
+        "notification_recipients": [
+          "user1@example.com"
+        ]
+      },
+      {
+        "data_source_id": "FA",
+        "schema_id": 2,
+        "destination_id": 3513,
+        "display_name": "Batch transfer 2",
+        "schedule": [
+          {
+            "run_interval": "daily",
+            "run_hour": 5,
+            "refresh_window": 2
+          }
+        ],
+        "accounts": [
+          {
+            "account_id": "string",
+            "login_id": 1,
+            "data_source_username": "user@example.com"
+          }
+        ],
+        "segments": [],
+        "notification_recipients": []
+      }
+    ]
+  }
+}
+
+docs {
+  Create several transfers in one call.
+
+  Please note: the body takes a single `transfers` array. A bare array, or an
+  `items` key, returns `PARAM_REQUIRED: Required parameter 'transfers'
+  unavailable.`
+
+  Valid items are created even when others in the same call fail. The response
+  is `{ has_errors, results }`; each entry in `results` carries `index` and
+  `status`, and a failed entry adds `error_code`, `message`, and a
+  `validation_errors` array of `{ field_id, error_code, message }`.
+
+  Please note: `schema_id` comes from `GET /enterprise/v2/table/groups` or from
+  the `schemas` array of `GET .../transfers/available-options`. `login_id` and
+  `account_id` come from the `logins` and `accounts` arrays of that same
+  available-options response.
+}
