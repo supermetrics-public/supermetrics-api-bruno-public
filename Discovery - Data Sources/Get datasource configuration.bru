@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: https://dts-api.supermetrics.com/v1/teams/{{process.env.TEAM_ID}}/datasource/:data_source_id
+  url: https://api.supermetrics.com/teams/{{process.env.TEAM_ID}}/datasource/:data_source_id
   body: none
   auth: inherit
 }
