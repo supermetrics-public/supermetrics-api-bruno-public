@@ -7,11 +7,7 @@ meta {
 post {
   url: https://api.supermetrics.com/v1/teams/:team_id/workspaces
   body: json
-  auth: bearer
-}
-
-auth:bearer {
-  token: {{process.env.API_KEY_TEAM_MGMT}}
+  auth: inherit
 }
 
 params:path {
@@ -27,7 +23,7 @@ body:json {
 
 docs {
   Creates a new sub-workspace.
-  Required scope: team management (elevated API key).
+  Required scope: team management.
 
   Please note: Requires parent_workspace_id — the UUID of a root (zero-level) workspace from "List workspaces" (the one whose parent_id is null).
 }

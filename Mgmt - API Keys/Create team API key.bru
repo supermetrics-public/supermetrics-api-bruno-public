@@ -1,0 +1,42 @@
+meta {
+  name: Create team API key
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://api.supermetrics.com/v1/teams/:team_id/api_keys
+  body: json
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+}
+
+body:json {
+  {
+    "description": "Bruno collection key",
+    "scope_names": [
+      "ds_queries_read",
+      "ds_queries_run",
+      "table_groups_read"
+    ],
+    "allow_ips": [],
+    "is_enabled": true,
+    "behalf_of_user_id": "usr_12345"
+  }
+}
+
+docs {
+  Creates an API key for the team.
+  Required scope: team management.
+
+  scope_names and behalf_of_user_id are required. description, allow_ips
+  and is_enabled are optional. allow_ips takes plain addresses and CIDR
+  ranges, for example ["192.168.1.100", "10.0.0.0/24"]; an empty array
+  applies no restriction.
+
+  Please note: the full key is returned once, in this response only. Copy
+  it immediately — "List team API keys" returns key_start alone.
+}

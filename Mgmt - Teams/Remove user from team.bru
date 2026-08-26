@@ -7,11 +7,7 @@ meta {
 delete {
   url: https://api.supermetrics.com/v1/teams/:team_id/users/:user_id
   body: none
-  auth: bearer
-}
-
-auth:bearer {
-  token: {{process.env.API_KEY_TEAM_MGMT}}
+  auth: inherit
 }
 
 params:path {
@@ -21,7 +17,7 @@ params:path {
 
 docs {
   Removes a user from the team.
-  Required scope: team management (elevated API key).
+  Required scope: team management.
 
   Please note: Removal is permanent; re-adding a user requires a fresh invitation they must accept.
 }

@@ -27,8 +27,7 @@ short description; fill in your credentials and run.
 
    | Variable                 | Purpose                                                                    |
    |--------------------------|----------------------------------------------------------------------------|
-   | `API_KEY`                | Bearer token for most requests, and the `api_key` for Data Query requests  |
-   | `API_KEY_TEAM_MGMT`      | A key with team-management scope, used by Mgmt Teams/Workspaces requests    |
+   | `API_KEY`                | Bearer token for most requests, and the `api_key` for Data Query requests. One key can carry every scope, so a single value runs the whole collection |
    | `TEAM_ID`                | Injected into `/teams/{team_id}/…` paths and query params                   |
    | `DS_USER`                | A data source login/username (optional; one Transformations request)       |
    | `BQ_SERVICE_ACCOUNT_KEY` | BigQuery service-account JSON (single-line string) for "Create destination - BQ" |
@@ -45,15 +44,16 @@ short description; fill in your credentials and run.
 
 ## Authentication
 
-- Most requests inherit a **Bearer token** (`API_KEY`) defined once in
-  `collection.bru`.
-- **Mgmt - Teams** and **Mgmt - Workspaces** override this to use
-  `API_KEY_TEAM_MGMT` (a team-management-scoped key).
+- Every bearer request inherits one **Bearer token** (`API_KEY`) defined in
+  `collection.bru`. A single key can carry every scope, including team and
+  workspace management, so the whole collection runs from one value.
 - **Data Query** requests use **no bearer**; they pass the key as an `api_key`
   query parameter instead.
-- A few endpoints (**Mgmt - API Keys**, **Discovery / Search data sources for
-  team**) require an **OAuth access token** rather than an API key — see the
-  "Please note" in those requests.
+- A few endpoints require an **OAuth access token** rather than an API key —
+  the legacy `/enterprise/v2` requests at the bottom of **Mgmt - API Keys**, and
+  **Discovery / Search data sources for team**. See the "Please note" in those
+  requests. For API-key management, use the `/v1/teams/{team_id}/api_keys`
+  requests at the top of that folder; they work with a standard API key.
 
 ## What's inside
 
@@ -63,17 +63,19 @@ short description; fill in your credentials and run.
 | `Auth - Data Source Logins` | Inspect connected logins and their accounts |
 | `Auth - Team Lists` | Centralised team lists (account-id lists) |
 | `Discovery - Data Sources` | Data source catalogue, search, categories, tags |
-| `Mgmt - API Keys` | API key management (OAuth-authenticated) |
+| `Mgmt - Account Tags` | Account tag CRUD and account membership |
+| `Mgmt - API Keys` | API key management for teams and child workspaces |
 | `Mgmt - Connector Builder` | Custom connector CRUD, secrets, logos, logs, schema |
 | `Mgmt - Saved Queries` | List and retrieve saved queries |
 | `Mgmt - Team Settings` | Team-level settings |
 | `Mgmt - Teams` | Team details, users, roles, licenses, invites |
+| `Mgmt - Usage` | Query usage reporting: summary, timeseries, top, errors |
 | `Mgmt - Workspaces` | Sub-workspaces, users, invites, license pools |
 | `DWH - Destinations` | Warehouse destination config + connection test |
 | `DWH - Transfers` | Transfer CRUD, validation, state, options |
 | `DWH - Backfills` | Historical backfills |
 | `DWH - Transfer Runs` | Transfer run history/status |
-| `DWH - Table Groups` | Export/import table-group configs |
+| `DWH - Table Groups` | Export/import/edit table-group configs |
 | `Query - Custom Fields` | Custom field CRUD + metadata |
 | `Query - Data API` | Direct data queries, accounts, fields, batch, history |
 | `Query - Data Blending` | Cross-source blend CRUD + querying |

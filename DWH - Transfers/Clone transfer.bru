@@ -1,0 +1,37 @@
+meta {
+  name: Clone transfer
+  type: http
+  seq: 13
+}
+
+post {
+  url: https://dts-api.supermetrics.com/v1/teams/:team_id/transfers/:transfer_id/clone
+  body: json
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  transfer_id: 100000003
+}
+
+body:json {
+  {
+    "display_name": "My Cloned Transfer",
+    "schema_id": 2,
+    "destination_id": 3513
+  }
+}
+
+docs {
+  Copies an existing transfer into a new one.
+  Required scope: team management.
+
+  No body field is required. Omit the body and the clone takes the source
+  transfer's settings, named "Copy of <source name>". display_name is
+  capped at 255 characters.
+
+  Please note: schema_id is the integer schema id, not the tg_ group id.
+  Read it from "DWH - Table Groups / List table groups". Passing the tg_ id
+  is rejected as a type error.
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Update team API key
+  type: http
+  seq: 4
+}
+
+patch {
+  url: https://api.supermetrics.com/v1/teams/:team_id/api_keys/:api_key_id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  api_key_id: ak_example
+}
+
+body:json {
+  {
+    "description": "Test key - renamed by Bruno",
+    "is_enabled": false
+  }
+}
+
+docs {
+  Updates an API key. Use it to rename a key, change its scopes, change its
+  IP allowlist, or enable and disable it.
+  Required scope: team management.
+
+  No field is required; an omitted field is left untouched.
+
+  Please note: there is no delete endpoint. Set is_enabled to false to
+  disable a key instead.
+}

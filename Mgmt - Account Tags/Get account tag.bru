@@ -1,0 +1,26 @@
+meta {
+  name: Get account tag
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://api.supermetrics.com/v1/teams/:team_id/account_tags/:name
+  body: none
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  name: a1b2c3d
+}
+
+docs {
+  Fetches a single account tag by its generated id.
+  Required scope: team management.
+
+  Response: {"data":{name, display_name, color, data_sources[]}}.
+
+  Please note: :name is the 7-character id from "List account tags", not
+  the display name.
+}

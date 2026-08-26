@@ -1,7 +1,7 @@
 meta {
-  name: List API keys
+  name: List API keys (legacy v2)
   type: http
-  seq: 1
+  seq: 9
 }
 
 get {
@@ -13,5 +13,5 @@ get {
 docs {
   Lists API keys.
 
-  Please note: These endpoints require an OAuth access token; a standard API key is not accepted.
+  Please note: This request uses the legacy /enterprise/v2 path, which requires an OAuth access token; a standard API key is not accepted. Use the "List team API keys" request in this folder instead — it calls /v1/teams/{team_id}/api_keys and works with a standard API key.
 }

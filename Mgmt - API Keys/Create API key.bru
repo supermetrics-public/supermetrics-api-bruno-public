@@ -1,7 +1,7 @@
 meta {
-  name: Create API key
+  name: Create API key (legacy v2)
   type: http
-  seq: 2
+  seq: 10
 }
 
 post {
@@ -22,5 +22,5 @@ body:json {
 docs {
   Create API key.
 
-  Please note: These endpoints require an OAuth access token. There is no delete endpoint — disable a key via "Update API key" (is_enabled: false).
+  Please note: This request uses the legacy /enterprise/v2 path, which requires an OAuth access token; a standard API key is not accepted. Use the "Create team API key" request in this folder instead — it calls /v1/teams/{team_id}/api_keys and works with a standard API key. There is no delete endpoint — disable a key via "Update team API key" (is_enabled: false).
 }

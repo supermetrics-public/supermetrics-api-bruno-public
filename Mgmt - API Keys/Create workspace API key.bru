@@ -1,0 +1,41 @@
+meta {
+  name: Create workspace API key
+  type: http
+  seq: 6
+}
+
+post {
+  url: https://api.supermetrics.com/v1/teams/:team_id/workspaces/:workspace_uuid/api_keys
+  body: json
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  workspace_uuid: 00000000-0000-0000-0000-000000000000
+}
+
+body:json {
+  {
+    "description": "Workspace API key",
+    "scope_names": [
+      "ds_queries_read",
+      "ds_queries_run",
+      "table_groups_read"
+    ],
+    "allow_ips": [],
+    "is_enabled": true,
+    "behalf_of_user_id": "usr_12345"
+  }
+}
+
+docs {
+  Creates an API key inside a child workspace.
+  Required scope: team management.
+
+  scope_names and behalf_of_user_id are required.
+
+  Please note: behalf_of_user_id must name a user who belongs to the target
+  workspace — see "Mgmt - Workspaces / List workspace users". The full key
+  is returned once, in this response only.
+}

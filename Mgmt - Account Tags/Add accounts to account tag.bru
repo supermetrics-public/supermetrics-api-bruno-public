@@ -1,0 +1,48 @@
+meta {
+  name: Add accounts to account tag
+  type: http
+  seq: 6
+}
+
+patch {
+  url: https://api.supermetrics.com/v1/teams/:team_id/account_tags/:name/add
+  body: json
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  name: a1b2c3d
+}
+
+body:json {
+  {
+    "data_sources": [
+      {
+        "data_source_id": "AW",
+        "connections": [
+          {
+            "data_source_username": "user@example.com",
+            "accounts": [
+              {
+                "account_id": "1234567890",
+                "account_name": "Example account"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+
+docs {
+  Adds accounts to an existing account tag.
+  Required scope: team management.
+
+  Please note: the body uses the same nested shape as "Create account tag":
+  data_sources[] -> connections[] -> accounts[].
+
+  Every account must already belong to the named login. An account that
+  does not is rejected with "Trying to add invalid accounts: {account_id}".
+}

@@ -7,11 +7,7 @@ meta {
 post {
   url: https://api.supermetrics.com/v1/teams/:team_id/users/invites
   body: json
-  auth: bearer
-}
-
-auth:bearer {
-  token: {{process.env.API_KEY_TEAM_MGMT}}
+  auth: inherit
 }
 
 params:path {
@@ -27,7 +23,7 @@ body:json {
 
 docs {
   Invites a new user to a team.
-  Required scope: team management (elevated API key).
+  Required scope: team management.
 
   Please note: Pending invites are listed via "Get workspace pending invitations" on the root workspace, and cancelled via "Update workspace invitation status".
 }

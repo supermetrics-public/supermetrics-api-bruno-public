@@ -1,0 +1,27 @@
+meta {
+  name: List account tags
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://api.supermetrics.com/v1/teams/:team_id/account_tags
+  body: none
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+}
+
+docs {
+  Lists every account tag in the team.
+  Required scope: team management.
+
+  Response: {"data":{"items":[{name, display_name, color,
+  data_source_count, account_count}]}}.
+
+  Please note: `name` is a server-generated 7-character id, not the display
+  name. Every other request in this folder takes that id as its :name path
+  parameter.
+}

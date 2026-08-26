@@ -1,0 +1,45 @@
+meta {
+  name: Remove accounts from account tag
+  type: http
+  seq: 7
+}
+
+patch {
+  url: https://api.supermetrics.com/v1/teams/:team_id/account_tags/:name/remove
+  body: json
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  name: a1b2c3d
+}
+
+body:json {
+  {
+    "data_sources": [
+      {
+        "data_source_id": "AW",
+        "connections": [
+          {
+            "data_source_username": "user@example.com",
+            "accounts": [
+              {
+                "account_id": "1234567890",
+                "account_name": "Example account"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+
+docs {
+  Removes accounts from an account tag. The tag itself survives.
+  Required scope: team management.
+
+  Please note: the body uses the same nested shape as "Add accounts to
+  account tag".
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Search destinations for team
+  type: http
+  seq: 7
+}
+
+get {
+  url: https://api.supermetrics.com/teams/{{process.env.TEAM_ID}}/destination/search
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~filter[product]: API
+  ~filter[status]: RELEASED
+  ~filter[keyword]: bigquery
+}
+
+docs {
+  Searches the destinations available to the team.
+  Required scope: team management.
+
+  Please note: this endpoint also answers on the singular path
+  /team/{team_id}/destination/search. This request uses the plural form,
+  which is the documented one.
+
+  The filter[...] parameters mirror the data-source search and are marked
+  inactive here with the ~ prefix.
+}

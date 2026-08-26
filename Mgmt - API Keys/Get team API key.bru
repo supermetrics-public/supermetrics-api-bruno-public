@@ -1,0 +1,24 @@
+meta {
+  name: Get team API key
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://api.supermetrics.com/v1/teams/:team_id/api_keys/:api_key_id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  api_key_id: ak_example
+}
+
+docs {
+  Fetches one API key by id.
+  Required scope: team management.
+
+  Please note: :api_key_id is the id from "List team API keys". The
+  response carries key_start, never the full secret.
+}

@@ -1,7 +1,7 @@
 meta {
-  name: Get API key
+  name: Get API key (legacy v2)
   type: http
-  seq: 3
+  seq: 11
 }
 
 get {
@@ -17,5 +17,5 @@ params:path {
 docs {
   Gets a single API key by id.
 
-  Please note: These endpoints require an OAuth access token; a standard API key is not accepted.
+  Please note: This request uses the legacy /enterprise/v2 path, which requires an OAuth access token; a standard API key is not accepted. Use the "Get team API key" request in this folder instead — it calls /v1/teams/{team_id}/api_keys and works with a standard API key.
 }

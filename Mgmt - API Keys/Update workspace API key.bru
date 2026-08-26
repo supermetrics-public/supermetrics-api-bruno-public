@@ -1,0 +1,34 @@
+meta {
+  name: Update workspace API key
+  type: http
+  seq: 8
+}
+
+patch {
+  url: https://api.supermetrics.com/v1/teams/:team_id/workspaces/:workspace_uuid/api_keys/:api_key_id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  workspace_uuid: 00000000-0000-0000-0000-000000000000
+  api_key_id: ak_example
+}
+
+body:json {
+  {
+    "description": "Workspace API key - renamed by Bruno",
+    "is_enabled": true
+  }
+}
+
+docs {
+  Updates a child-workspace API key.
+  Required scope: team management.
+
+  No field is required; an omitted field is left untouched.
+
+  Please note: there is no delete endpoint. Set is_enabled to false to
+  disable a key instead.
+}

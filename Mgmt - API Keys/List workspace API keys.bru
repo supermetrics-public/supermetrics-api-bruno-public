@@ -1,0 +1,26 @@
+meta {
+  name: List workspace API keys
+  type: http
+  seq: 5
+}
+
+get {
+  url: https://api.supermetrics.com/v1/teams/:team_id/workspaces/:workspace_uuid/api_keys
+  body: none
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  workspace_uuid: 00000000-0000-0000-0000-000000000000
+}
+
+docs {
+  Lists the API keys of one child workspace.
+  Required scope: team management.
+
+  Please note: :workspace_uuid must be a child workspace. Take it from
+  "Mgmt - Workspaces / List workspaces" and pick a row whose parent_id is
+  not null. An empty value produces the path .../workspaces//api_keys,
+  which is rejected as malformed rather than as a bad request.
+}

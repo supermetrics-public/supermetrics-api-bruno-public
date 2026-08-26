@@ -1,0 +1,33 @@
+meta {
+  name: Update account tag
+  type: http
+  seq: 4
+}
+
+put {
+  url: https://api.supermetrics.com/v1/teams/:team_id/account_tags/:name
+  body: json
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  name: a1b2c3d
+}
+
+body:json {
+  {
+    "display_name": "EMEA paid media (renamed)",
+    "color": "orange"
+  }
+}
+
+docs {
+  Updates the display name and colour of an account tag.
+  Required scope: team management.
+
+  Please note: this is a full replace, and the body carries no
+  data_sources field. The call clears data_sources and detaches every
+  account from the tag. To keep the accounts, re-attach them afterwards
+  with "Add accounts to account tag".
+}

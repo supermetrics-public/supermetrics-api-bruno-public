@@ -1,0 +1,52 @@
+meta {
+  name: Create account tag
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://api.supermetrics.com/v1/teams/:team_id/account_tags
+  body: json
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+}
+
+body:json {
+  {
+    "display_name": "EMEA paid media",
+    "color": "blue",
+    "data_sources": [
+      {
+        "data_source_id": "AW",
+        "connections": [
+          {
+            "data_source_username": "user@example.com",
+            "accounts": [
+              {
+                "account_id": "1234567890",
+                "account_name": "Example account"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+
+docs {
+  Creates an account tag. Returns the new tag, including its generated
+  7-character `name` id.
+  Required scope: team management.
+
+  Please note: accounts nest under a connection, so the body is
+  data_sources[] -> connections[] -> accounts[]. `data_source_username` on
+  each connection and `account_name` on each account are both required;
+  omitting either returns an error.
+
+  `color` accepts a named colour (purple, blue, green, orange, yellow) as
+  well as hex (#112233).
+}

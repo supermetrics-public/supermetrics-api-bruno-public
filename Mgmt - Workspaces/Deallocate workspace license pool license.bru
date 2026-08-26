@@ -7,11 +7,7 @@ meta {
 delete {
   url: https://api.supermetrics.com/v1/teams/:team_id/workspaces/:workspace_uuid/license-pool/licenses/:license_id
   body: none
-  auth: bearer
-}
-
-auth:bearer {
-  token: {{process.env.API_KEY_TEAM_MGMT}}
+  auth: inherit
 }
 
 params:path {
@@ -22,7 +18,7 @@ params:path {
 
 docs {
   Deallocates a license from the workspace license pool.
-  Required scope: team management (elevated API key).
+  Required scope: team management.
 
   Please note: Root (zero-level) workspace only. Deallocation is processed asynchronously — allow a short delay before re-allocating the same workspace.
 }

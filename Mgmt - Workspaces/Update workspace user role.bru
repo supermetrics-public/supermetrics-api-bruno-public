@@ -7,11 +7,7 @@ meta {
 patch {
   url: https://api.supermetrics.com/v1/teams/:team_id/workspaces/:workspace_uuid/users/:user_id
   body: json
-  auth: bearer
-}
-
-auth:bearer {
-  token: {{process.env.API_KEY_TEAM_MGMT}}
+  auth: inherit
 }
 
 params:path {
@@ -28,7 +24,7 @@ body:json {
 
 docs {
   Updates a workspace user's role.
-  Required scope: team management (elevated API key).
+  Required scope: team management.
 
   Please note: role must be one of: OWNER, ADMIN, EDITOR, FINANCE, VIEWER.
 }

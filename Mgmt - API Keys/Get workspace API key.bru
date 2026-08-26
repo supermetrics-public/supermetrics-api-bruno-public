@@ -1,0 +1,24 @@
+meta {
+  name: Get workspace API key
+  type: http
+  seq: 7
+}
+
+get {
+  url: https://api.supermetrics.com/v1/teams/:team_id/workspaces/:workspace_uuid/api_keys/:api_key_id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  workspace_uuid: 00000000-0000-0000-0000-000000000000
+  api_key_id: ak_example
+}
+
+docs {
+  Fetches one child-workspace API key by id.
+  Required scope: team management.
+
+  Please note: :api_key_id is the id from "List workspace API keys".
+}

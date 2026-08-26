@@ -1,0 +1,32 @@
+meta {
+  name: Get usage errors
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://api.supermetrics.com/v1/teams/:team_id/usage/errors?start_date=2026-08-01&end_date=2026-08-07&granularity=day
+  body: none
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+}
+
+params:query {
+  start_date: 2026-08-01
+  end_date: 2026-08-07
+  granularity: day
+  ~api_key_id[]: ak_example
+  ~data_source[]: AW
+}
+
+docs {
+  Returns a breakdown of query errors over the date range.
+  Required scope: team management.
+
+  Please note: start_date, end_date and granularity are all required, and
+  granularity accepts "hour" and "day" only. Unlike timeseries and top,
+  this endpoint needs no metric parameter.
+}

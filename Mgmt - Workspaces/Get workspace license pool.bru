@@ -7,11 +7,7 @@ meta {
 get {
   url: https://api.supermetrics.com/v1/teams/:team_id/workspaces/:workspace_uuid/license-pool
   body: none
-  auth: bearer
-}
-
-auth:bearer {
-  token: {{process.env.API_KEY_TEAM_MGMT}}
+  auth: inherit
 }
 
 params:path {
@@ -21,7 +17,7 @@ params:path {
 
 docs {
   Gets the license pool for a workspace.
-  Required scope: team management (elevated API key).
+  Required scope: team management.
 
   Please note: License-pool endpoints operate on a root (zero-level) workspace only.
 }

@@ -7,11 +7,7 @@ meta {
 delete {
   url: https://api.supermetrics.com/v1/teams/:team_id/workspaces/:workspace_uuid/users/:user_id
   body: none
-  auth: bearer
-}
-
-auth:bearer {
-  token: {{process.env.API_KEY_TEAM_MGMT}}
+  auth: inherit
 }
 
 params:path {
@@ -22,5 +18,5 @@ params:path {
 
 docs {
   Removes a user from a workspace.
-  Required scope: team management (elevated API key).
+  Required scope: team management.
 }

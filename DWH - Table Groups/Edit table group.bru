@@ -1,0 +1,51 @@
+meta {
+  name: Edit table group
+  type: http
+  seq: 4
+}
+
+put {
+  url: https://api.supermetrics.com/enterprise/v2/table/group/:group_id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  group_id: tg_100004
+}
+
+body:json {
+  {
+    "group": {
+      "group_id": "tg_100004",
+      "group_name": "FA_CUSTOM_IMPORTED",
+      "ds_id": "FA",
+      "table_prefix": "FBADS_"
+    },
+    "tables": [
+      {
+        "table_name": "CAMPAIGN_2025",
+        "table_partition": "date",
+        "report_type": null,
+        "fields": {
+          "adcampaign_name": "adcampaign_name",
+          "Date": "Date",
+          "Clicks": "Clicks"
+        }
+      }
+    ]
+  }
+}
+
+docs {
+  Replaces the definition of an existing table group.
+  Required scope: team management.
+
+  `group` and `tables` are both required, and `tables` holds at most 1000
+  entries.
+
+  Please note: this is a full replace, not a patch. Omitting the optional
+  `fields` property clears every field mapping on the group. Read the
+  current definition with "Export table group", edit it, then send the
+  complete definition back here.
+}

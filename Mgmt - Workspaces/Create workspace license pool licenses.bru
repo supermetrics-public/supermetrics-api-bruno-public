@@ -7,11 +7,7 @@ meta {
 post {
   url: https://api.supermetrics.com/v1/teams/:team_id/workspaces/:workspace_uuid/license-pool/licenses
   body: json
-  auth: bearer
-}
-
-auth:bearer {
-  token: {{process.env.API_KEY_TEAM_MGMT}}
+  auth: inherit
 }
 
 params:path {
@@ -32,7 +28,7 @@ body:json {
 docs {
   Creates licenses for a workspace license pool (allocates a license from the
   root pool to one or more sub-workspaces).
-  Required scope: team management (elevated API key).
+  Required scope: team management.
 
   Please note: Root (zero-level) workspace only. Allocates from the pool to sub-workspaces; requires target_workspaces_uuid_list, data_sources, destinations, seats_number, max_accounts_per_data_source, and draws on the pool's remaining capacity.
 }

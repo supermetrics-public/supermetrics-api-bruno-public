@@ -7,11 +7,7 @@ meta {
 delete {
   url: https://api.supermetrics.com/v1/teams/:team_id/licenses/:license_id/users/:user_id
   body: none
-  auth: bearer
-}
-
-auth:bearer {
-  token: {{process.env.API_KEY_TEAM_MGMT}}
+  auth: inherit
 }
 
 params:path {
@@ -22,7 +18,7 @@ params:path {
 
 docs {
   Unassigns a user from a license.
-  Required scope: team management (elevated API key).
+  Required scope: team management.
 
   Please note: To remove a user from a license, re-send "Assign users to license" with the full list minus that user.
 }

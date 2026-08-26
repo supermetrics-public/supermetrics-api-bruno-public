@@ -1,0 +1,30 @@
+meta {
+  name: List team API keys
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://api.supermetrics.com/v1/teams/:team_id/api_keys
+  body: none
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+}
+
+docs {
+  Lists the team's API keys.
+  Required scope: team management.
+
+  Response: {"data":[{api_key_id, created_time, description, key_type,
+  key_start, is_enabled, behalf_of_user_info:{user_id, email}}]}.
+
+  Please note: this /v1/teams/{team_id} path works with a standard API key.
+  The legacy /enterprise/v2 requests at the bottom of this folder require
+  an OAuth access token instead, so prefer these.
+
+  Only key_start is returned, never the full secret. A key is shown in full
+  once, at creation.
+}

@@ -1,0 +1,35 @@
+meta {
+  name: Get usage timeseries
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://api.supermetrics.com/v1/teams/:team_id/usage/timeseries?start_date=2026-08-01&end_date=2026-08-07&granularity=day&metric=queries
+  body: none
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+}
+
+params:query {
+  start_date: 2026-08-01
+  end_date: 2026-08-07
+  granularity: day
+  metric: queries
+  ~api_key_id[]: ak_example
+  ~data_source[]: AW
+}
+
+docs {
+  Returns one usage data point per granularity bucket.
+  Required scope: team management.
+
+  metric accepts queries, rows, latency and error_rate.
+
+  Please note: the API reference marks metric as optional, but the endpoint
+  rejects a request that omits it. Always send metric. granularity accepts
+  "hour" and "day" only.
+}

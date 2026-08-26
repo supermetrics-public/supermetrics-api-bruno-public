@@ -1,0 +1,39 @@
+meta {
+  name: Get top usage breakdown
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://api.supermetrics.com/v1/teams/:team_id/usage/top?start_date=2026-08-01&end_date=2026-08-07&granularity=day&metric=queries&dimension=data_source&limit=10
+  body: none
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+}
+
+params:query {
+  start_date: 2026-08-01
+  end_date: 2026-08-07
+  granularity: day
+  metric: queries
+  dimension: data_source
+  limit: 10
+  ~api_key_id[]: ak_example
+  ~data_source[]: AW
+}
+
+docs {
+  Ranks usage by a chosen dimension.
+  Required scope: team management.
+
+  Response: {"data":{"items":[{dimension, value}]}}.
+  dimension accepts data_source and api_key_id.
+  metric accepts queries, rows, latency and error_rate.
+
+  Please note: the API reference marks metric and limit as optional, but
+  the endpoint rejects a request that omits either. Always send both.
+  granularity accepts "hour" and "day" only.
+}

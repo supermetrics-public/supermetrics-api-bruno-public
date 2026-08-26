@@ -1,0 +1,24 @@
+meta {
+  name: Delete account tag
+  type: http
+  seq: 5
+}
+
+delete {
+  url: https://api.supermetrics.com/v1/teams/:team_id/account_tags/:name
+  body: none
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  name: a1b2c3d
+}
+
+docs {
+  Deletes an account tag.
+  Required scope: team management.
+
+  Please note: this cannot be undone. Point :name at a tag you created for
+  testing.
+}
