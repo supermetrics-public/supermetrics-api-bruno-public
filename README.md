@@ -38,9 +38,14 @@ short description; fill in your credentials and run.
 3. Open the folder in the Bruno app, or run from the CLI:
 
    ```bash
-   bru run --env .env "Query - Data API"     # run one folder
-   bru run --env .env                          # run everything
+   bru run "Query - Data API"     # run one folder
+   bru run                        # run everything
    ```
+
+   Bruno loads `.env` from the collection root on its own. **Please note: do not
+   pass `--env` or `--env-file`.** Those flags expect a Bruno environment file,
+   which this collection does not use. Pointing either at `.env` aborts the run
+   and prints the file contents, your API key included, to the terminal.
 
 ## Authentication
 
@@ -69,7 +74,7 @@ short description; fill in your credentials and run.
 | `Mgmt - Saved Queries` | List and retrieve saved queries |
 | `Mgmt - Team Settings` | Team-level settings |
 | `Mgmt - Teams` | Team details, users, roles, licenses, invites |
-| `Mgmt - Usage` | Query usage reporting: summary, timeseries, top, errors |
+| `Mgmt - Usage` | Query usage reporting: summary, timeseries, top, errors; raw usage CSV export jobs |
 | `Mgmt - Workspaces` | Sub-workspaces, users, invites, license pools |
 | `DWH - Destinations` | Warehouse destination config + connection test |
 | `DWH - Transfers` | Transfer CRUD, validation, state, options |

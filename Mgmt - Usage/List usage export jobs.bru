@@ -1,0 +1,39 @@
+meta {
+  name: List usage export jobs
+  type: http
+  seq: 6
+}
+
+get {
+  url: https://api.supermetrics.com/v1/teams/:team_id/usage-exports
+  body: none
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+}
+
+params:query {
+  ~status: READY
+  ~limit: 50
+  ~offset: 0
+}
+
+docs {
+  Lists your team's export jobs, newest first.
+  Required scope: usage_export_read.
+
+  Response: {"meta":{pagination}, "data":{"exports":[{id, status,
+  start_date, end_date, product_categories}]}}.
+
+  All three query parameters are optional, and are marked inactive here
+  with the ~ prefix. status accepts PENDING, RUNNING, READY and FAILED.
+  limit takes 1 to 200 and defaults to 50. offset defaults to 0.
+
+  Please note: a list entry carries no file list. Use "Get usage export
+  status" for the download URLs.
+
+  meta.pagination.links carries first, prev, next and last. An unusable
+  link is null rather than absent.
+}

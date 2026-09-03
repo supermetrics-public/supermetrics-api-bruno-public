@@ -1,0 +1,38 @@
+meta {
+  name: Get usage export status
+  type: http
+  seq: 7
+}
+
+get {
+  url: https://api.supermetrics.com/v1/teams/:team_id/usage-exports/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  id: 0f8fad5b-d9cb-469f-a165-70867728950e
+}
+
+docs {
+  Returns one export job, with signed download URLs once it is READY.
+  Required scope: usage_export_read.
+
+  Response: {"data":{id, status, estimated_rows, expires_at,
+  product_categories, files:[{url, part, size_bytes}]}}.
+
+  status is PENDING, RUNNING, READY or FAILED.
+
+  Please note: a READY job with no matching rows returns estimated_rows
+  0 and an empty files array. That is a normal result, not a failure.
+
+  files holds one gzipped CSV per calendar month. part is the YYYYMM
+  partition, and the array is sorted by it.
+
+  Please note: the signed URLs are valid for 24 hours. Repeat this
+  request to mint fresh ones until expires_at. The files themselves are
+  removed 3 days after the export is created.
+
+  Replace the sample id with one from "List usage export jobs".
+}

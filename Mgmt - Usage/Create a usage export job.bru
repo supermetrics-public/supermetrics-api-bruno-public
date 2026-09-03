@@ -1,0 +1,53 @@
+meta {
+  name: Create a usage export job
+  type: http
+  seq: 5
+}
+
+post {
+  url: https://api.supermetrics.com/v1/teams/:team_id/usage-exports
+  body: json
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+}
+
+body:json {
+  {
+    "start_date": "2026-08-01",
+    "end_date": "2026-08-01",
+    "product_categories": ["API"]
+  }
+}
+
+docs {
+  Starts an asynchronous export of raw usage rows as gzipped CSV.
+  Required scope: usage_export_write.
+
+  Response: {"data":{id, status, requested_at, expires_at}}.
+  status starts at PENDING. Poll "Get usage export status" for the files.
+
+  Please note: this is the only write in this folder. Running the whole
+  folder runs it too, and it spends export quota.
+
+  start_date and end_date are inclusive UTC dates in Y-m-d form. An
+  inverted range is rejected.
+
+  product_categories is required and must not be empty. The 34 published
+  values are API, DS, GADGL, GS, EXCEL, PBI, DASH, STUDIO, STUDIO_EDIT,
+  XPLD, CAPI, CLAUDE, CHATGPT, GEMINI, COPILOT, GPT, CONNECTOR_BUILDER,
+  DWH, DWH_BQ, DWH_INT, DWH_INT_BQ, DWH_GCS, DWH_S3S, DWH_AZS, DWH_AZR,
+  DWH_SNO, DWH_RSH, DWH_FTP, DWH_SQL, DWH_SQL_BQ, DWH_SQL_AZR,
+  DWH_SQL_ALY, DWH_SQL_DBR and DWH_SQL_MSFBR. Any other value is
+  rejected.
+
+  Four optional array filters narrow the result within your own team,
+  each up to 100 items: license_ids, api_key_ids, user_ids (integers)
+  and data_sources (2-5 character strings).
+
+  Please note: exports are capped at 400 exported-days per team per UTC
+  day. The charge is the inclusive day count of the range, not the
+  number of categories. The cap resets at UTC midnight.
+}
