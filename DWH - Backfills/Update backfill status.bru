@@ -12,7 +12,7 @@ patch {
 
 params:path {
   team_id: {{process.env.TEAM_ID}}
-  backfill_id: 228359
+  backfill_id: 100000005
 }
 
 body:json {
@@ -22,5 +22,21 @@ body:json {
 }
 
 docs {
-  Update backfill status.
+  Cancel an in-flight backfill.
+
+  Read the id from "List incomplete backfills". The field is
+  `transfer_backfill_id`.
+
+  Please note: a backfill already in a final state cannot be cancelled.
+  COMPLETED, FAILED and CANCELLED are the final states, and a cancel
+  against any of them returns:
+
+    HTTP 400 DWH_TRANSFER_BACKFILL_CANCEL_NOT_ALLOWED
+
+  A second cancel of the same backfill therefore returns this error
+  rather than a second success. That is deliberate, and it protects you
+  from a double cancellation.
+
+  After a successful cancellation you may start a new backfill over the
+  same date range immediately.
 }

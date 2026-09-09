@@ -1,0 +1,73 @@
+meta {
+  name: Check field compatibility
+  type: http
+  seq: 8
+}
+
+post {
+  url: https://api.supermetrics.com/v1/teams/:team_id/datasource/:data_source_id/fields-compatibility
+  body: json
+  auth: inherit
+}
+
+params:path {
+  team_id: {{process.env.TEAM_ID}}
+  data_source_id: AW
+}
+
+headers {
+  accept: application/json
+  content-type: application/json
+}
+
+body:json {
+  {
+    "product_id": "dwh_bq",
+    "fields": [
+      "Date",
+      "Clicks",
+      "Impressions"
+    ]
+  }
+}
+
+docs {
+  Check whether a set of fields can be queried together, before you
+  create or edit a transfer.
+
+  `fields` is required. `product_id`, `report_type`, `start_date`,
+  `end_date` and `timezone` are optional.
+
+  `product_id` accepts none, sheets, api, ds, dwh_bq. It defaults to
+  none. It changes the answer, so send the product you are building
+  for.
+
+  `report_type` is required when the connector has a report type
+  selector.
+
+  The response has three parts:
+
+    {
+      "isCompatible": true,
+      "conflicts": null,
+      "incompatible": { "dimensions": {"items": [...]},
+                        "metrics":    {"items": [...]} }
+    }
+
+  When the set is compatible, `incompatible` lists the fields you may
+  not add to it. When it is not, `conflicts` names each pair and the
+  reason:
+
+    "conflicts": [
+      { "field_id": "Impressions",
+        "conflicts_with": ["GclId"],
+        "reason": "no_shared_report_type" }
+    ]
+
+  Please note: an unknown field id is accepted rather than rejected, and
+  the response then reports the set as compatible. Validate your field
+  ids against "Get datasource configuration" first.
+
+  Please note: this response uses camelCase (`isCompatible`), unlike the
+  snake_case used elsewhere in the API.
+}

@@ -5,9 +5,14 @@ meta {
 }
 
 get {
-  url: https://dts-api.supermetrics.com/v1/teams/:team_id/destinations
+  url: https://dts-api.supermetrics.com/v1/teams/:team_id/destinations?type=SQL_BQ&name=demo
   body: none
   auth: inherit
+}
+
+params:query {
+  ~type: SQL_BQ
+  ~name: demo
 }
 
 params:path {
@@ -16,4 +21,18 @@ params:path {
 
 docs {
   List destinations.
+
+  Two optional query filters narrow the list. Both are inactive above;
+  remove the ~ prefix to send one.
+
+  `type`  - exact destination type, case-insensitive. For example
+            SQL_BQ, DWH_SNOWFLAKE, INT_BQ, SQL_ALLOY, SQL_AZURE,
+            DWH_REDSHIFT, STORAGE_GCS, STORAGE_S3, STORAGE_AZURE.
+  `name`  - substring of the display name, case-insensitive.
+
+  The two combine with AND.
+
+  Please note: an unrecognised `type` value returns a server error
+  rather than a validation error. Check the spelling of the type before
+  you investigate further.
 }

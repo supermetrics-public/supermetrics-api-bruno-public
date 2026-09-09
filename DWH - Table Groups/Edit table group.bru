@@ -16,6 +16,7 @@ params:path {
 
 body:json {
   {
+    "version": 1,
     "group": {
       "group_id": "tg_100004",
       "group_name": "FA_CUSTOM_IMPORTED",
@@ -33,6 +34,11 @@ body:json {
           "Clicks": "Clicks"
         }
       }
+    ],
+    "fields": [
+      { "field_id": "Date", "field_name": "Date", "display_name": "Date", "target_name": "date", "data_type": "string.time.date" },
+      { "field_id": "Clicks", "field_name": "Clicks", "display_name": "Clicks (all)", "target_name": "clicks", "data_type": "int.number.value" },
+      { "field_id": "adcampaign_name", "field_name": "adcampaign_name", "display_name": "Campaign name", "target_name": "campaign_name", "data_type": "string.text" }
     ]
   }
 }
@@ -41,11 +47,19 @@ docs {
   Replaces the definition of an existing table group.
   Required scope: team management.
 
-  `group` and `tables` are both required, and `tables` holds at most 1000
-  entries.
+  The path is singular, /table/group/{group_id}. The plural
+  /table/groups is the list route.
 
-  Please note: this is a full replace, not a patch. Omitting the optional
-  `fields` property clears every field mapping on the group. Read the
-  current definition with "Export table group", edit it, then send the
-  complete definition back here.
+  `version`, `group` and `tables` are all required. `tables` holds at
+  most 1000 entries.
+
+  Please note: this is a full replace, not a patch. Read the current
+  definition with "Export table group", edit it, then send the complete
+  definition back here. The export body is accepted as-is, including
+  its `version` value.
+
+  Please note: removing a table from the `tables` array can return a
+  server error while still applying the removal. Re-read the group with
+  "Export table group" before you retry, so that a retry acts on the
+  state the group is actually in.
 }

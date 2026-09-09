@@ -83,4 +83,8 @@ docs {
   the `schemas` array of `GET .../transfers/available-options`. `login_id` and
   `account_id` come from the `logins` and `accounts` arrays of that same
   available-options response.
+
+  Please note: the call is best-effort and is not atomic. There is no
+  rollback across the batch. Read `has_errors`, then every entry of
+  `results`. Up to 100 transfers per call.
 }

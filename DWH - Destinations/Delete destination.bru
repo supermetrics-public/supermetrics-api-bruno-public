@@ -12,9 +12,11 @@ delete {
 
 params:path {
   team_id: {{process.env.TEAM_ID}}
-  destination_id: 3513
+  destination_id: 100000006
 }
 
 docs {
-  Delete destination.
+  Delete a warehouse destination.
+
+  Returns 204 with an empty body on success.
 }

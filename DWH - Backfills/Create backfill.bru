@@ -23,5 +23,17 @@ body:json {
 }
 
 docs {
-  Create backfill.
+  Create a backfill for one transfer.
+
+  Please note: read the allowed range first. "DWH - Transfers / Get
+  transfer config" returns `backfill_cap` on the transfer detail:
+
+    "backfill_cap": { "max_backfill_days": 730,
+                      "earliest_range_start": "2024-09-09" }
+
+  Use it to keep your range inside the limit instead of discovering the
+  limit from a rejected request.
+
+  Please note: the range must not overlap an active backfill on the same
+  transfer.
 }

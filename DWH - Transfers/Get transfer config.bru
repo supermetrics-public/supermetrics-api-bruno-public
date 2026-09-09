@@ -30,4 +30,12 @@ docs {
   (marketplace) transfer can report "Supermetrics Marketing Intelligence
   Platform". Use `destination_id: null` together with an empty `schedule`, plus
   the transfer's absence from `List transfers`, instead.
+
+  Please note: the response carries `backfill_cap`, which states the
+  backfill limit for this transfer before you request one:
+
+    "backfill_cap": { "max_backfill_days": 730,
+                      "earliest_range_start": "2024-09-09" }
+
+  It appears on the transfer detail only, not on `List transfers`.
 }

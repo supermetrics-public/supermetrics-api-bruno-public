@@ -17,9 +17,7 @@ params:path {
 
 body:json {
   {
-    "display_name": "My Cloned Transfer",
-    "schema_id": 2,
-    "destination_id": 3513
+    "display_name": "My Cloned Transfer"
   }
 }
 
@@ -27,11 +25,20 @@ docs {
   Copies an existing transfer into a new one.
   Required scope: team management.
 
-  No body field is required. Omit the body and the clone takes the source
-  transfer's settings, named "Copy of <source name>". display_name is
-  capped at 255 characters.
+  No body field is required. Omit the body and the clone takes the
+  source transfer's settings, named "Copy of <source name>".
+  display_name is capped at 255 characters.
+
+  Optional overrides: schema_id and destination_id.
 
   Please note: schema_id is the integer schema id, not the tg_ group id.
-  Read it from "DWH - Table Groups / List table groups". Passing the tg_ id
-  is rejected as a type error.
+  Read it from "DWH - Table Groups / List table groups". Passing the tg_
+  id is rejected as a type error.
+
+  Please note: cloning a transfer whose data source carries its own
+  settings can return a validation error naming those settings, for
+  example EXCLUDE_INVALID_ACCOUNTS or INCLUDE_DELETED_ITEMS, even when
+  the source transfer is valid and running. If you meet this, create the
+  transfer with "Create Transfer" instead. Contact Supermetrics support
+  with the request id from the response.
 }

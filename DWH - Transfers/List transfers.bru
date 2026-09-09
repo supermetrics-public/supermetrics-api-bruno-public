@@ -29,4 +29,9 @@ docs {
   resource name, `projects/{project}/locations/{location}/transferConfigs/{id}`.
   Use it to find the matching configuration in the Google Cloud BigQuery
   Transfers console.
+
+  Please note: each row carries both `accounts` and `account_details`.
+  `accounts` holds account id strings. `account_details` holds the same
+  object shape that `Get transfer config` returns under `accounts`. Use
+  `account_details` when you want the object form from this route.
 }
