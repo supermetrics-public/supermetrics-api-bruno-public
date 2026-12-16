@@ -1,0 +1,33 @@
+meta {
+  name: List campaign history - FA
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://api.supermetrics.com/campaign/history?ds_id=FA&account_id=act_1234567890&max_rows=50&start_date=2026-12-02&end_date=2026-12-16
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ds_id: FA
+  account_id: act_1234567890
+  max_rows: 50
+  start_date: 2026-12-02
+  end_date: 2026-12-16
+  ~campaign_id: 
+}
+
+docs {
+  Lists campaign change history for a Meta Ads (FA) account.
+
+  Response includes two lists:
+  - platform_change_list: live activity log pulled from Meta
+  - supermetrics_change_list: changes executed through Supermetrics
+
+  Please note: Replace account_id with an account ID your key can access.
+  max_rows defaults to 20 (maximum 1000). start_date and end_date use
+  YYYY-MM-DD and are inclusive; platform_change_list respects Meta's
+  activity-log retention window.
+}

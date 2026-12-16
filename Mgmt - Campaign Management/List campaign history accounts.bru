@@ -1,0 +1,29 @@
+meta {
+  name: List campaign history accounts
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://api.supermetrics.com/campaign/history/accounts
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~data_source_id: AW
+}
+
+docs {
+  Lists accounts with recorded Supermetrics campaign change history for the
+  authenticated team.
+
+  Response: {"data":{"accounts":[{account_id, data_source_id, last_change_at, change_count}]}}.
+
+  Please note: This endpoint reads Supermetrics' internal changelog only and
+  does not call ad platforms. Accounts that only have changes made directly in
+  an ad platform UI will not appear here.
+
+  data_source_id is an optional filter (e.g. AW, FA, AC, TIK, SCM, LIA, CGPTA),
+  marked inactive here with the ~ prefix.
+}

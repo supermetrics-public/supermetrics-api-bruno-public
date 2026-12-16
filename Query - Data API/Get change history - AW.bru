@@ -1,0 +1,31 @@
+meta {
+  name: Get change history - AW
+  type: http
+  seq: 17
+}
+
+get {
+  url: https://api.supermetrics.com/enterprise/v2/query/data/json?ds_id=AW&ds_accounts=1234567890&date_range_type=last_14_days&max_rows=1000&api_key={{process.env.API_KEY}}&fields=change_date_time,change_user_email,change_resource_type,change_resource_change_operation,change_changed_fields,change_campaign_name,change_campaign_id,change_ad_group_name,change_description,change_event_id,change_client_type
+  body: none
+  auth: none
+}
+
+params:query {
+  ds_id: AW
+  ds_accounts: 1234567890
+  date_range_type: last_14_days
+  max_rows: 1000
+  api_key: {{process.env.API_KEY}}
+  fields: change_date_time,change_user_email,change_resource_type,change_resource_change_operation,change_changed_fields,change_campaign_name,change_campaign_id,change_ad_group_name,change_description,change_event_id,change_client_type
+  ~start_date: 2026-12-02
+  ~end_date: 2026-12-16
+}
+
+docs {
+  Exports Google Ads (AW) native change history via the Data Query API.
+
+  Please note: Replace ds_accounts with account IDs your key can access (see
+  "Get accounts"). Keep the date range to 14 days or less on busy accounts to
+  stay within response-volume limits. This is a dimension-only report (no
+  metrics) and is available for Google Ads (AW).
+}

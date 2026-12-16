@@ -1,9 +1,9 @@
 # Supermetrics API — Bruno Collection
 
 A ready-to-run [Bruno](https://www.usebruno.com/) collection for exploring the
-Supermetrics APIs — **Management**, **Data Transfer Service (DTS)**,
-**Discovery**, and **Data Query**. Every request ships with sample values and a
-short description; fill in your credentials and run.
+Supermetrics APIs — **Management**, **Campaign Management**, **Data Transfer
+Service (DTS)**, **Discovery**, and **Data Query**. Every request ships with
+sample values and a short description; fill in your credentials and run.
 
 > All values in this collection are **samples/placeholders**. Replace IDs
 > (accounts, transfers, workspaces, etc.) with ones from your own team — the
@@ -70,6 +70,7 @@ short description; fill in your credentials and run.
 | `Discovery - Data Sources` | Data source catalogue, search, categories, tags |
 | `Mgmt - Account Tags` | Account tag CRUD and account membership |
 | `Mgmt - API Keys` | API key management for teams and child workspaces |
+| `Mgmt - Campaign Management` | Campaign change history (`/campaign/history`, `/campaign/history/accounts`) |
 | `Mgmt - Connector Builder` | Custom connector CRUD, secrets, logos, logs, schema |
 | `Mgmt - Saved Queries` | List and retrieve saved queries |
 | `Mgmt - Team Settings` | Team-level settings |
@@ -104,6 +105,7 @@ short description; fill in your credentials and run.
 | Data Transfer Service | `https://dts-api.supermetrics.com/v1` |
 | Discovery | `https://api.supermetrics.com/datasource` |
 | Data Query | `https://api.supermetrics.com/enterprise/v2/query` |
+| Campaign Management | `https://api.supermetrics.com/campaign` |
 
 For full endpoint documentation see the
 [Supermetrics API docs](https://docs.supermetrics.com/).
